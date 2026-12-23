@@ -9,8 +9,8 @@ class Database {
 
     // [BASIS DATA & PERFORMA] Koneksi static agar 1 request hanya membuka 1 koneksi MySQL
     private static ?PDO $conn = null;
-
-    public function __construct() {
+    
+ public function __construct() {
         $this->loadEnv(__DIR__ . '/../.env');
 
         $this->app_env  = $_ENV['APP_ENV'] ?? 'local';
@@ -19,6 +19,7 @@ class Database {
         $this->username = $_ENV['DB_USER'] ?? 'root';
         $this->password = $_ENV['DB_PASS'] ?? '';
     }
+
 
     // Membaca konfigurasi dari file .env jika tersedia (opsional untuk hosting)
     private function loadEnv(string $path): void {
