@@ -9,16 +9,17 @@ class Database {
 
     // [BASIS DATA & PERFORMA] Koneksi static agar 1 request hanya membuka 1 koneksi MySQL
     private static ?PDO $conn = null;
+    
+ public function __construct() {
+        $this->loadEnv(__DIR__ . '/../.env');
 
-   public function __construct()
-{
-    $this->host     = getenv('DB_HOST') ?: 'db.starshipcloud.my.id';
-    $this->port     = (int)(getenv('DB_PORT') ?: 32190);
-    $this->dbname   = getenv('DB_DATABASE') ?: 'db_11ede84b';
-    $this->username = getenv('DB_USERNAME') ?: 'usr_11ede84b';
-    $this->password = getenv('DB_PASSWORD') ?: 'dEoXiHPUocAlcFc4lnzO7aRv';
-    $this->connect();
-}
+        $this->app_env  = $_ENV['APP_ENV'] ?? 'local';
+        $this->host     = $_ENV['DB_HOST'] ?? 'localhost';
+        $this->db_name  = $_ENV['DB_NAME'] ?? 'db_campusmerch';
+        $this->username = $_ENV['DB_USER'] ?? 'root';
+        $this->password = $_ENV['DB_PASS'] ?? '';
+    }
+
 
     // Membaca konfigurasi dari file .env jika tersedia (opsional untuk hosting)
     private function loadEnv(string $path): void {
