@@ -5,7 +5,7 @@ class Database {
     private $port = 31016;
     private $db_name = "db_7932490a";
     private $username = "usr_7932490a";
-    private $password = "Mgu2JUjxSB5zz74o10YPVxNI";
+    private $password = "Mgu2JUjxSB5zz74o1OYPVxNI";
     private $app_env = "production";
 
     // [BASIS DATA & PERFORMA] Koneksi static agar 1 request hanya membuka 1 koneksi MySQL
