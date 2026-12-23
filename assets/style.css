@@ -394,7 +394,7 @@ body {
 .product-img-wrapper {
     width: 180px;
     height: 180px;
-    margin: 20px auto 0; /* Posisi kotak di tengah atas kartu dengan jarak rapi */
+    margin: 20px auto 0;
     background-color: #0f172a;
     border: 1px solid #2c3e5e;
     border-radius: 12px;
@@ -619,18 +619,93 @@ tr:hover { background-color: #1b2740; }
 
 /* Responsif Layar Kecil */
 @media (max-width: 900px) {
-    .sidebar { position: static; width: 100%; height: auto; }
-    .main-content { margin-left: 0; max-width: 100%; padding: 15px; }
-    .app-layout { flex-direction: column; }
-    .grid-dashboard-bottom { grid-template-columns: 1fr; }
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+    .main-content {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 15px;
+    }
+    .app-layout {
+        flex-direction: column;
+    }
+    .grid-dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    /* Perbaikan Banner agar tidak terpotong di HP */
+    .hero-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 18px;
+        gap: 16px;
+    }
+    .hero-text {
+        max-width: 100%;
+    }
+    .hero-text h3 {
+        font-size: 1.2rem;
+    }
+    .hero-badge-art {
+        width: 100%;
+        min-width: 0;
+        text-align: left;
+        padding: 14px 16px;
+    }
+
+    /* Merapikan header kartu & topbar di layar sempit */
+    .card-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-box {
+        max-width: 100%;
+    }
 }
 
-/* Mode Cetak Bersih untuk Rekap Vendor */
+/* Mode Cetak Bersih untuk Rekap Vendor (1 kartu per cetak) */
 @media print {
-    .sidebar, .topbar, .no-print, form, .btn { display: none !important; }
-    .main-content { margin-left: 0; max-width: 100%; }
-    body, .card { background: #fff !important; color: #000 !important; border: 1px solid #000; }
-    th, td { color: #000 !important; border-bottom: 1px solid #000; }
+    .sidebar, .topbar, .no-print, form, .btn {
+        display: none !important;
+    }
+    .po-rekap-card {
+        display: none !important;
+    }
+    .po-rekap-card.print-selected {
+        display: block !important;
+        width: 100% !important;
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #000 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .grid-2 {
+        display: block !important;
+    }
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        border: none !important;
+        min-height: auto !important;
+    }
+    th, td {
+        color: #000 !important;
+        border-bottom: 1px solid #000 !important;
+    }
 }
 
 /* Indikator Hover pada Foto Produk */
