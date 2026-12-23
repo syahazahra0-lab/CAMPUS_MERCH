@@ -1,11 +1,12 @@
 <?php
 
 class Database {
-    private string $host;
-    private string $db_name;
-    private string $username;
-    private string $password;
-    private string $app_env;
+    private $host= "db.starshipcloud.my.id";
+    private $port = 31910;
+    private $db_name = "db_4ab37e4e";
+    private $username = "usr_4ab37e4e";
+    private $password = "onCvnl6obAN9AxITWXdcNjZ3";
+    private $app_env;
 
     // [BASIS DATA & PERFORMA] Koneksi static agar 1 request hanya membuka 1 koneksi MySQL
     private static ?PDO $conn = null;
