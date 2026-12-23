@@ -67,7 +67,7 @@ class Database {
                 if ($this->app_env === 'local') {
                     die('Koneksi Database Gagal: ' . htmlspecialchars($e->getMessage()));
                 }
-                die('Koneksi database sedang bermasalah. Silakan coba beberapa saat lagi.');
+                die('Koneksi database gagal: ' . htmlspecialchars($e->getMessage()));
             }
         }
         return self::$conn;
