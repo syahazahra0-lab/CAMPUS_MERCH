@@ -12,14 +12,15 @@ class Database {
     private static ?PDO $conn = null;
     
  public function __construct() {
-        $this->loadEnv(__DIR__ . '/../.env');
+    $this->loadEnv(__DIR__ . '/../.env');
 
-        $this->app_env  = $_ENV['APP_ENV'] ?? 'local';
-        $this->host     = $_ENV['DB_HOST'] ?? 'localhost';
-        $this->db_name  = $_ENV['DB_NAME'] ?? 'db_campusmerch';
-        $this->username = $_ENV['DB_USER'] ?? 'root';
-        $this->password = $_ENV['DB_PASS'] ?? '';
-    }
+    $this->app_env  = $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: $this->app_env;
+    $this->host     = $_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: $this->host;
+    $this->port     = $_ENV['DB_PORT'] ?? getenv('DB_PORT') ?: $this->port;
+    $this->db_name  = $_ENV['DB_DATABASE'] ?? $_ENV['DB_NAME'] ?? getenv('DB_DATABASE') ?: $this->db_name;
+    $this->username = $_ENV['DB_USERNAME'] ?? $_ENV['DB_USER'] ?? getenv('DB_USERNAME') ?: $this->username;
+    $this->password = $_ENV['DB_PASSWORD'] ?? $_ENV['DB_PASS'] ?? getenv('DB_PASSWORD') ?: $this->password;
+}
 
 
     // Membaca konfigurasi dari file .env jika tersedia (opsional untuk hosting)
