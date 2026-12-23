@@ -1,12 +1,12 @@
 <?php
 
 class Database {
-    private $host= "db.starshipcloud.my.id";
-    private $port = 31910;
-    private $db_name = "db_4ab37e4e";
-    private $username = "usr_4ab37e4e";
-    private $password = "onCvnl6obAN9AxITWXdcNjZ3";
-    private $app_env;
+    private $host = "db.starshipcloud.my.id";
+    private $port = 31016;
+    private $db_name = "db_7932490a";
+    private $username = "usr_7932490a";
+    private $password = "Mgu2JUjxSB5zz74o10YPVxNI";
+    private $app_env = "production";
 
     // [BASIS DATA & PERFORMA] Koneksi static agar 1 request hanya membuka 1 koneksi MySQL
     private static ?PDO $conn = null;
@@ -53,7 +53,7 @@ class Database {
                     $pdoInit = null;
                 }
 
-                $dsn = "mysql:host={$this->host};dbname={$this->db_name};charset=utf8mb4";
+                $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->db_name};charset=utf8mb4";
                 self::$conn = new PDO($dsn, $this->username, $this->password, [
                     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
