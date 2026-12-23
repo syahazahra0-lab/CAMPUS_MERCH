@@ -53,17 +53,26 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
 </div>
 
 <!-- 1. UPDATE PRODUKSI PO MASSAL & CETAK REKAP VENDOR -->
+<?php
+// Ambil semua data rekap lunas sekali, lalu filter per produk agar dijamin tidak tercampur
+$allRekap = $orderModel->getRekapUkuranVendor();
+?>
 <div class="grid-2">
     <?php foreach ($poProducts as $po):
-        $rekap = $orderModel->getRekapUkuranVendor();
+        $rekap = array_filter($allRekap, function($r) use ($po) {
+            if (isset($r['product_id'])) {
+                return (int)$r['product_id'] === (int)$po['id'];
+            }
+            return $r['nama_produk'] === $po['nama_produk'];
+        });
     ?>
-    <div class="card">
+    <div class="card po-rekap-card" id="po-card-<?= (int)$po['id'] ?>">
         <div class="card-header">
             <div>
                 <h4>Batch PO: <?= $e($po['nama_produk']) ?></h4>
                 <small>Rekap ukuran lunas siap cetak untuk vendor</small>
             </div>
-            <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">Cetak Rekap</button>
+            <button type="button" onclick="cetakKartuPO('po-card-<?= (int)$po['id'] ?>')" class="btn btn-outline btn-sm no-print">Cetak Rekap</button>
         </div>
         <div class="card-body">
             <div class="form-row mb-15">
@@ -71,11 +80,13 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
                     <span class="text-muted">Belum ada pesanan lunas untuk direkap.</span>
                 <?php else: ?>
                     <?php foreach ($rekap as $r): ?>
-                        <span class="badge badge-info"><?= $e($r['nama_produk']) ?> &bull; Size <?= $e($r['ukuran']) ?>: <?= (int)$r['total_qty'] ?> pcs</span>
+                        <span class="badge badge-info">
+                            Size <?= $e($r['ukuran']) ?>: <?= (int)$r['total_qty'] ?> pcs
+                        </span>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>
-            <form method="POST" class="inline-form">
+            <form method="POST" class="inline-form no-print">
                 <input type="hidden" name="action" value="update_batch_po">
                 <input type="hidden" name="product_id" value="<?= (int)$po['id'] ?>">
                 <select name="new_status">
@@ -88,6 +99,27 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
     </div>
     <?php endforeach; ?>
 </div>
+
+<script>
+function cetakKartuPO(cardId) {
+    // Tandai kartu yang dipilih saja
+    document.querySelectorAll('.po-rekap-card').forEach(el => {
+        el.classList.remove('print-selected');
+    });
+    const target = document.getElementById(cardId);
+    if (target) {
+        target.classList.add('print-selected');
+    }
+    window.print();
+}
+
+// Kembalikan tampilan normal setelah jendela print ditutup
+window.onafterprint = function() {
+    document.querySelectorAll('.po-rekap-card').forEach(el => {
+        el.classList.remove('print-selected');
+    });
+};
+</script>
 
 <!-- 2. VERIFIKASI PEMBAYARAN MAHASISWA -->
 <div class="card no-print">
