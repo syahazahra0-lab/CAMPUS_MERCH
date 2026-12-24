@@ -34,7 +34,7 @@ $inisialProfil = strtoupper(substr($user['nama_lengkap'] ?? 'U', 0, 2));
                         </div>
                     <?php endif; ?>
                     <div class="form-col-2">
-                        <label class="form-label" for="avatarInput">Ganti Foto Profil (opsional, maks. 2 MB)</label>
+                        <label class="form-label" for="avatarInput">Ganti Foto Profil (opsional, maks. 5 MB)</label>
                         <input type="file" id="avatarInput" name="avatar" accept=".jpg,.jpeg,.png,.webp">
                     </div>
                 </div>

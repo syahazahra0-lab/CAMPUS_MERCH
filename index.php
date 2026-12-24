@@ -61,7 +61,7 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
 
 <div class="app-layout">
     <!-- SIDEBAR KIRI -->
-    <aside class="sidebar">
+    <aside class="sidebar"> 
         <div>
             <div class="brand-box">
                 <img src="assets/logo.png" alt="Logo Campus Merch" class="sidebar-logo-img">
