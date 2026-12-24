@@ -801,3 +801,68 @@ tr:hover { background-color: #1b2740; }
     background-color: #1e293b;
     flex-shrink: 0;
 }
+
+/* Rapikan kolom Pembayaran / Konfirmasi di Riwayat Transaksi */
+.order-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.order-actions .inline-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    /* 1. Pastikan tabel bisa di-scroll ke samping dengan mulus */
+    .table-responsive {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-responsive table {
+        min-width: 680px;
+        width: 100%;
+    }
+
+    .table-responsive th,
+    .table-responsive td {
+        padding: 10px 12px;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    /* 2. Susun input file, tombol Upload, dan Batalkan vertikal agar tidak menumpuk */
+    .order-actions {
+        align-items: stretch;
+        min-width: 185px;
+    }
+
+    .order-actions .inline-form {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .order-actions input[type="file"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 0.78rem;
+        margin: 0 !important;
+    }
+
+    .order-actions button,
+    .order-actions .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        margin: 0 !important;
+    }
+}
