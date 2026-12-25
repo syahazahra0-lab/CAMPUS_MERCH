@@ -71,9 +71,9 @@ class User extends BaseModel {
             return ['status' => false, 'message' => 'Pilih file foto terlebih dahulu.'];
         }
 
-        // Batas ukuran file maksimal 2 MB
-        if (($file['size'] ?? 0) > 2 * 1024 * 1024) {
-            return ['status' => false, 'message' => 'Ukuran foto maksimal 2 MB.'];
+        // Batas ukuran file maksimal 5 MB
+        if (($file['size'] ?? 0) > 5 * 1024 * 1024) {
+            return ['status' => false, 'message' => 'Ukuran foto maksimal 5 MB.'];
         }
 
         // Validasi MIME type asli file (bukan hanya ekstensi)
@@ -126,7 +126,10 @@ class User extends BaseModel {
 
         // Jika user juga mengunggah foto baru
         $fotoName = $current['foto'];
-        if ($file && isset($file['error']) && $file['error'] === UPLOAD_ERR_OK) {
+        if ($file && isset($file['error']) && $file['error'] !== UPLOAD_ERR_NO_FILE) {
+            if ($file['error'] !== UPLOAD_ERR_OK) {
+                return ['status' => false, 'message' => 'Upload foto gagal (kode error PHP: ' . $file['error'] . '). Kemungkinan ukuran file melebihi batas server.'];
+            }
             $upload = $this->updateAvatar($userId, $file);
             if (!$upload['status']) {
                 return $upload;

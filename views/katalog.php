@@ -559,7 +559,10 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
                                 <small style="color:#60a5fa;"><?= $e($info['label']) ?></small>
                             </td>
                             <td><b>Rp <?= number_format($o['total_harga'], 0, ',', '.') ?></b></td>
-                            <td><span class="badge <?= $statusBadge ?>">&bull; <?= $e($o['status_pesanan']) ?></span></td>
+                            <?php
+                            $statusLabel = trim(preg_replace('/(?<!^)([A-Z])/', ' $1', (string)($o['status_pesanan'] ?? '')));
+                            ?>
+                            <td><span class="badge <?= $statusBadge ?>" style="white-space: nowrap;">&bull; <?= $e($statusLabel) ?></span></td>
                             <td>
                                 <?php if ($o['status_bayar'] === 'BelumBayar' || $o['status_bayar'] === 'Ditolak' || $o['status_bayar'] === 'menunggu_bayar'): ?>
                                     <!-- Instruksi sesuai metode bayar -->
@@ -582,7 +585,7 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
                                         <?php endif; ?>
                                     </div>
 
-                                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                    <div class="order-actions">
                                         <?php if ($mb !== 'tunai'): ?>
                                             <form method="POST" enctype="multipart/form-data" class="inline-form">
                                                 <input type="hidden" name="action" value="upload_bukti">

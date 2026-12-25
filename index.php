@@ -55,13 +55,13 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Merch - Sistem Penjualan &amp; Pre-Order Kampus</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
-    <link rel="stylesheet" href="assets/style.css?v=8">
+    <link rel="stylesheet" href="assets/style.css?v=11">
 </head>
 <body>
 
 <div class="app-layout">
     <!-- SIDEBAR KIRI -->
-    <aside class="sidebar">
+    <aside class="sidebar"> 
         <div>
             <div class="brand-box">
                 <img src="assets/logo.png" alt="Logo Campus Merch" class="sidebar-logo-img">
@@ -126,11 +126,13 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
             <?php endif; ?>
         </div>
     </aside>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
     <!-- KONTEN UTAMA KANAN -->
     <main class="main-content">
         <!-- TOPBAR -->
         <div class="topbar">
+            <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka Menu">&#9776;</button>
             <form method="GET" action="index.php" class="search-box">
                 <input type="hidden" name="page" value="katalog">
                 <input type="text" name="q" value="<?= $e($_GET['q'] ?? '') ?>" placeholder="&#128269; Cari merchandise atau produk PO...">
@@ -196,6 +198,12 @@ $e = fn($val): string => htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF
         ?>
     </main>
 </div>
+<script>
+function toggleSidebar() {
+    document.querySelector('.sidebar')?.classList.toggle('open');
+    document.querySelector('.sidebar-overlay')?.classList.toggle('show');
+}
+</script>
 
 </body>
 </html>

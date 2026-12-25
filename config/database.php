@@ -1,24 +1,26 @@
 <?php
 
 class Database {
-    private string $host;
-    private string $db_name;
-    private string $username;
-    private string $password;
-    private string $app_env;
+    private $host = "db.starshipcloud.my.id";
+    private $port = 31016;
+    private $db_name = "db_7932490a";
+    private $username = "usr_7932490a";
+    private $password = "Mgu2JUjxSB5zz74o1OYPVxNI";
+    private $app_env = "production";
 
     // [BASIS DATA & PERFORMA] Koneksi static agar 1 request hanya membuka 1 koneksi MySQL
     private static ?PDO $conn = null;
     
  public function __construct() {
-        $this->loadEnv(__DIR__ . '/../.env');
+    $this->loadEnv(__DIR__ . '/../.env');
 
-        $this->app_env  = $_ENV['APP_ENV'] ?? 'local';
-        $this->host     = $_ENV['DB_HOST'] ?? 'localhost';
-        $this->db_name  = $_ENV['DB_NAME'] ?? 'db_campusmerch';
-        $this->username = $_ENV['DB_USER'] ?? 'root';
-        $this->password = $_ENV['DB_PASS'] ?? '';
-    }
+    $this->app_env  = $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: $this->app_env;
+    $this->host     = $_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: $this->host;
+    $this->port     = $_ENV['DB_PORT'] ?? getenv('DB_PORT') ?: $this->port;
+    $this->db_name  = $_ENV['DB_DATABASE'] ?? $_ENV['DB_NAME'] ?? getenv('DB_DATABASE') ?: $this->db_name;
+    $this->username = $_ENV['DB_USERNAME'] ?? $_ENV['DB_USER'] ?? getenv('DB_USERNAME') ?: $this->username;
+    $this->password = $_ENV['DB_PASSWORD'] ?? $_ENV['DB_PASS'] ?? getenv('DB_PASSWORD') ?: $this->password;
+}
 
 
     // Membaca konfigurasi dari file .env jika tersedia (opsional untuk hosting)
@@ -52,7 +54,7 @@ class Database {
                     $pdoInit = null;
                 }
 
-                $dsn = "mysql:host={$this->host};dbname={$this->db_name};charset=utf8mb4";
+                $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->db_name};charset=utf8mb4";
                 self::$conn = new PDO($dsn, $this->username, $this->password, [
                     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -65,7 +67,7 @@ class Database {
                 if ($this->app_env === 'local') {
                     die('Koneksi Database Gagal: ' . htmlspecialchars($e->getMessage()));
                 }
-                die('Koneksi database sedang bermasalah. Silakan coba beberapa saat lagi.');
+                die('Koneksi database gagal: ' . htmlspecialchars($e->getMessage()));
             }
         }
         return self::$conn;

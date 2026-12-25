@@ -20,3 +20,5 @@ DirectoryIndex index.php
     RewriteEngine On
     RewriteRule ^(config|models|controllers|database)(/|$) - [F,L,NC]
 </IfModule>
+php_value upload_max_filesize 6M
+php_value post_max_size 10M
